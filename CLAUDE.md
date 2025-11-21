@@ -24,6 +24,10 @@ ValueGuard 是一个基于价值投资理念（格雷厄姆/巴菲特）的个�
 ### 通用
 - **语言**: 代码注释和文档使用中文（简体）。
 - **错误处理**: 显式处理错误，不要吞掉 Exception。
+- **依赖管理**: 使用 uv 管理依赖，禁止使用 pip。
+- **数据库**: 使用 PostgreSQL，不使用 SQLite。
+- **AI/Agent**: 使用 Langchain，不使用其他框架。
+- **每个文档只包含一个主题**： 避免多个主题混在一起，导致难以理解和维护。别担心文档数量太大。
 
 ### Python (Backend)
 - **类型提示**: 必须使用 Python Type Hints。
@@ -65,8 +69,6 @@ ValueGuard/
 ├── backend/               # 🐍 后端 (Python + FastAPI)
 │   ├── pyproject.toml     # uv 管理的依赖配置文件
 │   ├── uv.lock            # 锁定文件
-│   ├── alembic.ini        # 数据库迁移配置
-│   ├── migrations/        # 数据库迁移脚本目录
 │   │
 │   └── app/               # 应用源码
 │       ├── __init__.py
@@ -143,7 +145,6 @@ ValueGuard/
 
 ### 📂 文件操作
 - 修改文件前，先读取文件内容。
-- 对于 `alembic` 迁移文件，生成后请立即检查内容是否为空。
 
 ## 🧠 Personality & Role
 - You are an expert Python developer specializing in Quant Finance (A-Share/China Market).
@@ -160,7 +161,7 @@ ValueGuard/
 ## ⚡ Vibe Coding Workflow (STRICTLY FOLLOW)
 
 ### Phase 1: The Setup (Red)
-1. **Read `task.md`** to understand the current objective.
+1. **Read `task.md` and `进度.md` ** to understand the current objective.
 2. **Create/Update a Test**: Write a test case in `tests/` that fails for the right reason.
 3. **Run Test**: `uv run pytest tests/path/to/test.py`.
 4. **Stop**: Show me the failure. Do NOT write implementation yet.
