@@ -77,8 +77,8 @@ class ValuationLog(SQLModel, table=True):
     updated_at: datetime = Field(default_factory=datetime.utcnow, description="更新时间")
     is_current: bool = Field(default=True, description="是否为当前有效估值")
 
-    # 关系 - 在stock.py中定义反向关系
-    pass
+    # 关系
+    stock: "StockProfile" = Relationship(back_populates="valuations")
 
 
 class ChecklistTemplate(SQLModel, table=True):

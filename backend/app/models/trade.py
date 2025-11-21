@@ -72,8 +72,8 @@ class TradeJournal(SQLModel, table=True):
     updated_at: datetime = Field(default_factory=datetime.utcnow, description="更新时间")
     notes: Optional[str] = Field(sa_column=Column(Text), description="备注")
 
-    # 关系 - 在stock.py中定义反向关系
-    # stock: StockProfile = Relationship(back_populates="trades")
+    # 关系
+    stock: "StockProfile" = Relationship(back_populates="trades")
 
 
 # ============== Pydantic 模型 (用于 API 输入/输出) ==============
